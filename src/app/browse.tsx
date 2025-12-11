@@ -3,6 +3,8 @@ import { WebView } from "react-native-webview"
 import { useRef, useState } from "react"
 import { SafeAreaView } from "react-native-safe-area-context"
 
+const GUESS_TAB_HEIGHT = 60
+
 export default function Tab() {
   const webviewRef = useRef<WebView>(null)
   const [canGoBack, setCanGoBack] = useState(false)
@@ -21,7 +23,7 @@ export default function Tab() {
       style={{
         flex: 1,
         backgroundColor: styles.navbar.backgroundColor,
-        paddingBottom: 60,
+        paddingBottom: GUESS_TAB_HEIGHT,
       }}
     >
       <SafeAreaView style={styles.container}>
