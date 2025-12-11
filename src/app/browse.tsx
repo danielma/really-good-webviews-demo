@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native"
 import { WebView } from "react-native-webview"
 import { useRef, useState } from "react"
+import { SafeAreaView } from "react-native-safe-area-context"
 
 export default function Tab() {
   const webviewRef = useRef<WebView>(null)
@@ -16,7 +17,7 @@ export default function Tab() {
   }
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <View style={styles.navbar}>
         <TouchableOpacity
           style={[styles.button, !canGoBack && styles.buttonDisabled]}
@@ -48,7 +49,7 @@ export default function Tab() {
           setCanGoForward(navState.canGoForward)
         }}
       />
-    </View>
+    </SafeAreaView>
   )
 }
 
