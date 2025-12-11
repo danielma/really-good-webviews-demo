@@ -1,17 +1,24 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from "react-native"
+import { WebView } from "react-native-webview"
 
 export default function Tab() {
   return (
     <View style={styles.container}>
-      <Text>Tab Browser</Text>
+      <WebView
+        style={styles.webview}
+        source={{ uri: "http://home.planningcenteronline.com" }}
+        sharedCookiesEnabled
+        startInLoadingState
+      />
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
   },
-});
+  webview: {
+    flex: 1,
+  },
+})
