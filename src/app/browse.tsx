@@ -17,39 +17,59 @@ export default function Tab() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.navbar}>
-        <TouchableOpacity
-          style={[styles.button, !canGoBack && styles.buttonDisabled]}
-          onPress={handleGoBack}
-          disabled={!canGoBack}
-        >
-          <Text style={[styles.buttonText, !canGoBack && styles.buttonTextDisabled]}>
-            ← Back
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.button, !canGoForward && styles.buttonDisabled]}
-          onPress={handleGoForward}
-          disabled={!canGoForward}
-        >
-          <Text style={[styles.buttonText, !canGoForward && styles.buttonTextDisabled]}>
-            Forward →
-          </Text>
-        </TouchableOpacity>
-      </View>
-      <WebView
-        ref={webviewRef}
-        style={styles.webview}
-        source={{ uri: "http://home.planningcenteronline.com" }}
-        sharedCookiesEnabled
-        startInLoadingState
-        onNavigationStateChange={(navState) => {
-          setCanGoBack(navState.canGoBack)
-          setCanGoForward(navState.canGoForward)
-        }}
-      />
-    </SafeAreaView>
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: styles.navbar.backgroundColor,
+        paddingBottom: 60,
+      }}
+    >
+      <SafeAreaView style={styles.container}>
+        <WebView
+          ref={webviewRef}
+          style={styles.webview}
+          source={{ uri: "http://home.planningcenteronline.com" }}
+          sharedCookiesEnabled
+          startInLoadingState
+          webviewDebuggingEnabled
+          allowsBackForwardNavigationGestures
+          onNavigationStateChange={(navState) => {
+            setCanGoBack(navState.canGoBack)
+            setCanGoForward(navState.canGoForward)
+          }}
+        />
+        <View style={styles.navbar}>
+          <TouchableOpacity
+            style={[styles.button, !canGoBack && styles.buttonDisabled]}
+            onPress={handleGoBack}
+            disabled={!canGoBack}
+          >
+            <Text
+              style={[
+                styles.buttonText,
+                !canGoBack && styles.buttonTextDisabled,
+              ]}
+            >
+              ← Back
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.button, !canGoForward && styles.buttonDisabled]}
+            onPress={handleGoForward}
+            disabled={!canGoForward}
+          >
+            <Text
+              style={[
+                styles.buttonText,
+                !canGoForward && styles.buttonTextDisabled,
+              ]}
+            >
+              Forward →
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </SafeAreaView>
+    </View>
   )
 }
 
@@ -64,8 +84,8 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 20,
     backgroundColor: "#f0f0f0",
-    borderBottomWidth: 1,
-    borderBottomColor: "#ddd",
+    borderTopWidth: 1,
+    borderTopColor: "#ddd",
   },
   button: {
     paddingVertical: 8,
