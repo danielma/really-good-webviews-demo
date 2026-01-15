@@ -1,14 +1,19 @@
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native"
+import { View, StyleSheet, TouchableOpacity, Alert, Share } from "react-native"
 import { WebView } from "react-native-webview"
 import { useRef, useState } from "react"
 import { SafeAreaView } from "react-native-safe-area-context"
+import { SymbolView } from "expo-symbols"
+import * as Clipboard from "expo-clipboard"
 
-const GUESS_TAB_HEIGHT = 60
+const GUESS_TAB_HEIGHT = 50
 
 export default function Tab() {
   const webviewRef = useRef<WebView>(null)
   const [canGoBack, setCanGoBack] = useState(false)
   const [canGoForward, setCanGoForward] = useState(false)
+  const [currentUrl, setCurrentUrl] = useState(
+    "http://home.planningcenteronline.com"
+  )
 
   const handleGoBack = () => {
     webviewRef.current?.goBack()
@@ -16,6 +21,38 @@ export default function Tab() {
 
   const handleGoForward = () => {
     webviewRef.current?.goForward()
+  }
+
+  const handleCopyUrl = async () => {
+    await Clipboard.setStringAsync(currentUrl)
+    Alert.alert("Copied", "URL copied to clipboard")
+  }
+
+  const handleShare = async () => {
+    try {
+      await Share.share({
+        url: currentUrl,
+      })
+    } catch (error) {
+      console.error("Error sharing:", error)
+    }
+  }
+
+  const handleMenu = () => {
+    Alert.alert("Options", currentUrl, [
+      {
+        text: "Copy URL",
+        onPress: handleCopyUrl,
+      },
+      {
+        text: "Share",
+        onPress: handleShare,
+      },
+      {
+        text: "Cancel",
+        style: "cancel",
+      },
+    ])
   }
 
   return (
@@ -38,36 +75,34 @@ export default function Tab() {
           onNavigationStateChange={(navState) => {
             setCanGoBack(navState.canGoBack)
             setCanGoForward(navState.canGoForward)
+            setCurrentUrl(navState.url)
           }}
         />
         <View style={styles.navbar}>
           <TouchableOpacity
-            style={[styles.button, !canGoBack && styles.buttonDisabled]}
+            style={styles.iconButton}
             onPress={handleGoBack}
             disabled={!canGoBack}
           >
-            <Text
-              style={[
-                styles.buttonText,
-                !canGoBack && styles.buttonTextDisabled,
-              ]}
-            >
-              ← Back
-            </Text>
+            <SymbolView
+              name="arrow.backward"
+              size={28}
+              tintColor={canGoBack ? "#007AFF" : "#ccc"}
+            />
           </TouchableOpacity>
           <TouchableOpacity
-            style={[styles.button, !canGoForward && styles.buttonDisabled]}
+            style={styles.iconButton}
             onPress={handleGoForward}
             disabled={!canGoForward}
           >
-            <Text
-              style={[
-                styles.buttonText,
-                !canGoForward && styles.buttonTextDisabled,
-              ]}
-            >
-              Forward →
-            </Text>
+            <SymbolView
+              name="arrow.forward"
+              size={28}
+              tintColor={canGoForward ? "#007AFF" : "#ccc"}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.iconButton} onPress={handleMenu}>
+            <SymbolView name="ellipsis.circle" size={28} tintColor="#007AFF" />
           </TouchableOpacity>
         </View>
       </SafeAreaView>
@@ -83,30 +118,14 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-around",
     alignItems: "center",
-    paddingVertical: 10,
-    paddingHorizontal: 20,
+    paddingVertical: 4,
+    paddingHorizontal: 4,
     backgroundColor: "#f0f0f0",
     borderTopWidth: 1,
     borderTopColor: "#ddd",
   },
-  button: {
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    backgroundColor: "#007AFF",
-    borderRadius: 6,
-    minWidth: 100,
-    alignItems: "center",
-  },
-  buttonDisabled: {
-    backgroundColor: "#ccc",
-  },
-  buttonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  buttonTextDisabled: {
-    color: "#888",
+  iconButton: {
+    padding: 8,
   },
   webview: {
     flex: 1,
