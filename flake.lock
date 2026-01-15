@@ -1,0 +1,62 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1764521362,
+        "narHash": "sha256-M101xMtWdF1eSD0xhiR8nG8CXRlHmv6V+VoY65Smwf4=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "871b9fd269ff6246794583ce4ee1031e1da71895",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "25.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1765934234,
+        "narHash": "sha256-pJjWUzNnjbIAMIc5gRFUuKCDQ9S1cuh3b2hKgA7Mc4A=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "af84f9d270d404c17699522fab95bbf928a2d92f",
+        "type": "github"
+      },
+      "original": {
+        "id": "nixpkgs",
+        "type": "indirect"
+      }
+    },
+    "pco-mobile": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "dir": "nix",
+        "lastModified": 1768262892,
+        "narHash": "sha256-R1DiBzNtPrZh9tGkTZ5Ga6c2ZtuHxiJEJ4v2Wmf65mQ=",
+        "ref": "refs/heads/main",
+        "rev": "2b5b03995fc689df1e5130947c03b113b58934a7",
+        "revCount": 18,
+        "type": "git",
+        "url": "ssh://git@github.com/planningcenter/pco-mobile.git?dir=nix"
+      },
+      "original": {
+        "dir": "nix",
+        "type": "git",
+        "url": "ssh://git@github.com/planningcenter/pco-mobile.git?dir=nix"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "pco-mobile": "pco-mobile"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
