@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C /Users/danielma/Code/test/expo-browser-demo branch -a)",
+      "Bash(tree:*)",
+      "Bash(git -C /Users/danielma/Code/test/expo-browser-demo diff --stat)"
+    ]
+  }
+}
