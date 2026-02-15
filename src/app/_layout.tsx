@@ -1,16 +1,22 @@
-import { NativeTabs, Icon, Label } from "expo-router/unstable-native-tabs"
+import { StyleSheet } from "react-native"
+import { Slot } from "expo-router"
+import { PortalProvider, PortalHost } from "react-native-teleport"
+import { WebViewProvider } from "../contexts/WebViewContext"
 
-export default function TabLayout() {
+const styles = StyleSheet.create({
+  portalHost: {
+    ...StyleSheet.absoluteFillObject,
+    pointerEvents: "none",
+  },
+})
+
+export default function RootLayout() {
   return (
-    <NativeTabs>
-      <NativeTabs.Trigger name="index">
-        <Label>Tasks</Label>
-        <Icon sf="checkmark.circle" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="browse">
-        <Icon sf="gear" />
-        <Label>Browse</Label>
-      </NativeTabs.Trigger>
-    </NativeTabs>
+    <PortalProvider>
+      <WebViewProvider>
+        <PortalHost name="webview-host" style={styles.portalHost} />
+        <Slot />
+      </WebViewProvider>
+    </PortalProvider>
   )
 }
