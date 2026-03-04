@@ -5,15 +5,11 @@ import { useWebView } from "../contexts/WebViewContext"
 
 const INITIAL_URL = "https://danielma.online/"
 
-type Props = {
-    hostName?: string
-}
-
-export function TeleportableWebView({ hostName }: Props) {
-    const { webviewRef, setState } = useWebView()
+export function TeleportableWebView() {
+    const { webviewRef, setState, activeHostName } = useWebView()
 
     return (
-        <Portal hostName={hostName}>
+        <Portal hostName={activeHostName}>
             <View style={styles.container}>
                 <WebView
                     ref={webviewRef}

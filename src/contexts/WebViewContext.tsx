@@ -1,6 +1,8 @@
 import { createContext, useContext, useState, useRef, ReactNode } from "react"
 import { WebView } from "react-native-webview"
 
+export const WEBVIEW_PARKING_HOST = "webview-parking"
+
 type WebViewState = {
     canGoBack: boolean
     canGoForward: boolean
@@ -11,20 +13,22 @@ type WebViewContextType = {
     webviewRef: React.RefObject<WebView | null>
     state: WebViewState
     setState: React.Dispatch<React.SetStateAction<WebViewState>>
-    activeScreen: string
-    setActiveScreen: (screen: string) => void
+    activeHostName: string
+    setActiveHostName: (hostName: string) => void
+    navigatingBackRef: React.RefObject<boolean>
 }
 
 const WebViewContext = createContext<WebViewContextType | null>(null)
 
 export function WebViewProvider({ children }: { children: ReactNode }) {
     const webviewRef = useRef<WebView | null>(null)
+    const navigatingBackRef = useRef(false)
     const [state, setState] = useState<WebViewState>({
         canGoBack: false,
         canGoForward: false,
         currentUrl: "https://danielma.online/",
     })
-    const [activeScreen, setActiveScreen] = useState("browse")
+    const [activeHostName, setActiveHostName] = useState(WEBVIEW_PARKING_HOST)
 
     return (
         <WebViewContext.Provider
@@ -32,8 +36,9 @@ export function WebViewProvider({ children }: { children: ReactNode }) {
                 webviewRef,
                 state,
                 setState,
-                activeScreen,
-                setActiveScreen,
+                activeHostName,
+                setActiveHostName,
+                navigatingBackRef,
             }}
         >
             {children}

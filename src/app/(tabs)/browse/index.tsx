@@ -1,24 +1,17 @@
 import { View, StyleSheet, TouchableOpacity, Alert, Share } from "react-native"
-import { useEffect } from "react"
 import { SafeAreaView } from "react-native-safe-area-context"
 import { SymbolView } from "expo-symbols"
+import { PortalHost } from "react-native-teleport"
 import * as Clipboard from "expo-clipboard"
-import { useIsFocused } from "@react-navigation/native"
-import { TeleportableWebView } from "../../components/TeleportableWebView"
-import { useWebView } from "../../contexts/WebViewContext"
+import { useWebView } from "../../../contexts/WebViewContext"
+import { useWebViewHost } from "../../../hooks/useWebViewHost"
 
 const GUESS_TAB_HEIGHT = 50
 
-export default function BrowseTab() {
-    const isFocused = useIsFocused()
-    const { webviewRef, state, setActiveScreen } = useWebView()
+export default function BrowseIndex() {
+    const { hostName } = useWebViewHost()
+    const { webviewRef, state } = useWebView()
     const { canGoBack, canGoForward, currentUrl } = state
-
-    useEffect(() => {
-        if (isFocused) {
-            setActiveScreen("browse")
-        }
-    }, [isFocused, setActiveScreen])
 
     const handleGoBack = () => {
         webviewRef.current?.goBack()
@@ -60,10 +53,6 @@ export default function BrowseTab() {
         ])
     }
 
-    // When focused, render in place (hostName undefined)
-    // When not focused, teleport to the host to stay alive
-    const hostName = isFocused ? undefined : "webview-host"
-
     return (
         <View
             style={{
@@ -73,7 +62,7 @@ export default function BrowseTab() {
             }}
         >
             <SafeAreaView style={styles.container}>
-                <TeleportableWebView hostName={hostName} />
+                <PortalHost name={hostName} />
                 <View style={styles.navbar}>
                     <TouchableOpacity
                         style={styles.iconButton}
@@ -129,8 +118,5 @@ const styles = StyleSheet.create({
     },
     iconButton: {
         padding: 8,
-    },
-    webview: {
-        flex: 1,
     },
 })
