@@ -1,38 +1,114 @@
-import { View, Text, StyleSheet } from "react-native"
+import { View, StyleSheet, TouchableOpacity, Alert, Share } from "react-native"
+import { useEffect } from "react"
+import { SafeAreaView } from "react-native-safe-area-context"
+import { SymbolView } from "expo-symbols"
+import * as Clipboard from "expo-clipboard"
+import { useIsFocused } from "@react-navigation/native"
+import { TeleportableWebView } from "../../components/TeleportableWebView"
 import { useWebView } from "../../contexts/WebViewContext"
 
-export default function TasksTab() {
-    const { state } = useWebView()
+const GUESS_TAB_HEIGHT = 50
+
+export default function BrowseTab() {
+    const isFocused = useIsFocused()
+    const { webviewRef, state, setActiveScreen } = useWebView()
+    const { canGoBack, canGoForward, currentUrl } = state
+
+    useEffect(() => {
+        if (isFocused) {
+            setActiveScreen("browse")
+        }
+    }, [isFocused, setActiveScreen])
+
+    const handleGoBack = () => {
+        webviewRef.current?.goBack()
+    }
+
+    const handleGoForward = () => {
+        webviewRef.current?.goForward()
+    }
+
+    const handleCopyUrl = async () => {
+        await Clipboard.setStringAsync(currentUrl)
+        Alert.alert("Copied", "URL copied to clipboard")
+    }
+
+    const handleShare = async () => {
+        try {
+            await Share.share({
+                url: currentUrl,
+            })
+        } catch (error) {
+            console.error("Error sharing:", error)
+        }
+    }
+
+    const handleMenu = () => {
+        Alert.alert("Options", currentUrl, [
+            {
+                text: "Copy URL",
+                onPress: handleCopyUrl,
+            },
+            {
+                text: "Share",
+                onPress: handleShare,
+            },
+            {
+                text: "Cancel",
+                style: "cancel",
+            },
+        ])
+    }
+
+    // When focused, render in place (hostName undefined)
+    // When not focused, teleport to the host to stay alive
+    const hostName = isFocused ? undefined : "webview-host"
 
     return (
-        <View style={styles.container}>
-            <Text style={styles.title}>Tasks Tab</Text>
-            <Text style={styles.subtitle}>
-                WebView is teleported but still alive!
-            </Text>
-
-            <View style={styles.infoBox}>
-                <Text style={styles.infoLabel}>Current URL:</Text>
-                <Text style={styles.infoValue} numberOfLines={2}>
-                    {state.currentUrl}
-                </Text>
-            </View>
-
-            <View style={styles.infoBox}>
-                <Text style={styles.infoLabel}>Navigation State:</Text>
-                <Text style={styles.infoValue}>
-                    Can go back: {state.canGoBack ? "Yes" : "No"}
-                </Text>
-                <Text style={styles.infoValue}>
-                    Can go forward: {state.canGoForward ? "Yes" : "No"}
-                </Text>
-            </View>
-
-            <Text style={styles.hint}>
-                Navigate to some pages in the Browse tab, then come back here.
-                The URL and navigation state persist because the WebView never
-                unmounts!
-            </Text>
+        <View
+            style={{
+                flex: 1,
+                backgroundColor: styles.navbar.backgroundColor,
+                paddingBottom: GUESS_TAB_HEIGHT,
+            }}
+        >
+            <SafeAreaView style={styles.container}>
+                <TeleportableWebView hostName={hostName} />
+                <View style={styles.navbar}>
+                    <TouchableOpacity
+                        style={styles.iconButton}
+                        onPress={handleGoBack}
+                        disabled={!canGoBack}
+                    >
+                        <SymbolView
+                            name="arrow.backward"
+                            size={28}
+                            tintColor={canGoBack ? "#007AFF" : "#ccc"}
+                        />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                        style={styles.iconButton}
+                        onPress={handleGoForward}
+                        disabled={!canGoForward}
+                    >
+                        <SymbolView
+                            name="arrow.forward"
+                            size={28}
+                            tintColor={canGoForward ? "#007AFF" : "#ccc"}
+                        />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                        style={styles.iconButton}
+                        onPress={handleMenu}
+                    >
+                        <SymbolView
+                            name="ellipsis.circle"
+                            size={28}
+                            tintColor="#007AFF"
+                        />
+                    </TouchableOpacity>
+                </View>
+            </SafeAreaView>
         </View>
     )
 }
@@ -40,42 +116,21 @@ export default function TasksTab() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        justifyContent: "center",
+    },
+    navbar: {
+        flexDirection: "row",
+        justifyContent: "space-around",
         alignItems: "center",
-        padding: 20,
+        paddingVertical: 4,
+        paddingHorizontal: 4,
+        backgroundColor: "#f0f0f0",
+        borderTopWidth: 1,
+        borderTopColor: "#ddd",
     },
-    title: {
-        fontSize: 24,
-        fontWeight: "bold",
-        marginBottom: 8,
+    iconButton: {
+        padding: 8,
     },
-    subtitle: {
-        fontSize: 16,
-        color: "#666",
-        marginBottom: 24,
-    },
-    infoBox: {
-        backgroundColor: "#f5f5f5",
-        padding: 16,
-        borderRadius: 8,
-        width: "100%",
-        marginBottom: 16,
-    },
-    infoLabel: {
-        fontSize: 14,
-        fontWeight: "600",
-        color: "#333",
-        marginBottom: 4,
-    },
-    infoValue: {
-        fontSize: 14,
-        color: "#666",
-    },
-    hint: {
-        fontSize: 14,
-        color: "#888",
-        textAlign: "center",
-        marginTop: 16,
-        lineHeight: 20,
+    webview: {
+        flex: 1,
     },
 })

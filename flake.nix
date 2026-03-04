@@ -33,7 +33,7 @@
           };
         };
       };
-      xcode = pkgs.callPackage pco-mobile.packages.xcodeEnv { xcodeVersion = "26.0.1"; };
+      xcode = pkgs.callPackage pco-mobile.packages.xcodeEnv { xcodeVersion = "26.2.0"; };
     in
     {
       devShells.${system}.default = pkgs.mkShellNoCC {
