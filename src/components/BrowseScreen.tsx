@@ -1,9 +1,7 @@
-import { useEffect, useRef } from "react"
+import { useEffect } from "react"
 import { View, StyleSheet, TouchableOpacity, Alert, Share } from "react-native"
-import { SafeAreaView } from "react-native-safe-area-context"
-import { SymbolView } from "expo-symbols"
 import { PortalHost } from "react-native-teleport"
-import { Stack, useNavigation, useRouter } from "expo-router"
+import { useNavigation } from "expo-router"
 import { useIsFocused } from "@react-navigation/native"
 import * as Clipboard from "expo-clipboard"
 import { useWebView } from "../contexts/WebViewContext"
@@ -11,45 +9,19 @@ import { useWebViewHost } from "../hooks/useWebViewHost"
 
 const GUESS_TAB_HEIGHT = 90
 
-type Props = {
-  onCleanup?: () => void
-}
-
-export function BrowseScreen({ onCleanup }: Props) {
+export function BrowseScreen() {
   const { hostName } = useWebViewHost()
-  const router = useRouter()
   const isFocused = useIsFocused()
-  const { webviewRef, state, navigatingBackRef } = useWebView()
+  const { webviewRef, state } = useWebView()
   const { canGoBack, canGoForward, currentUrl } = state
-  const prevUrlRef = useRef(currentUrl)
   const navigation = useNavigation()
 
   useEffect(() => {
-    return () => {
-      onCleanup?.()
-    }
-  }, [onCleanup])
-
-  useEffect(() => {
     if (isFocused) {
+      console.log(`setting title to ${state.title}`)
       navigation.setOptions({ title: state.title })
     }
   }, [isFocused, state.title])
-
-  // Push a new screen when the WebView navigates forward
-  useEffect(() => {
-    if (!isFocused) return
-    if (navigatingBackRef.current) {
-      navigatingBackRef.current = false
-      prevUrlRef.current = currentUrl
-      return
-    }
-    if (currentUrl !== prevUrlRef.current) {
-      prevUrlRef.current = currentUrl
-      const id = Date.now().toString()
-      router.push(`/browser/${id}`)
-    }
-  }, [currentUrl, isFocused, navigatingBackRef, router])
 
   const handleGoBack = () => {
     webviewRef.current?.goBack()

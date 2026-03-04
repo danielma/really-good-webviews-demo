@@ -1,4 +1,3 @@
-import { useCallback } from "react"
 import { useWebView } from "../../../contexts/WebViewContext"
 import { BrowseScreen } from "../../../components/BrowseScreen"
 import { usePreventRemove } from "@react-navigation/core"

@@ -7,7 +7,7 @@ export default function TabLayout() {
         <Icon sf="globe" />
         <Label>Browse</Label>
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="tasks">
+      <NativeTabs.Trigger name="index">
         <Label>Tasks</Label>
         <Icon sf="checkmark.circle" />
       </NativeTabs.Trigger>
