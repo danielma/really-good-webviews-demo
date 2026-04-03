@@ -34,9 +34,14 @@ export function TeleportableWebView() {
               return true
             }
 
-            const id = Date.now().toString()
-            router.push(`/browser/${id}`)
-            return true
+            if (request.url === "https://danielma.online/photos/") {
+              router.push("/browser/photos")
+              return false
+            } else {
+              const id = Date.now().toString()
+              router.push(`/browser/${id}`)
+              return true
+            }
           }}
           onLoad={(event) => {
             const title = event.nativeEvent?.title
