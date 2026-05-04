@@ -5,13 +5,12 @@ import { Portal } from "react-native-teleport"
 import { useRouter } from "expo-router"
 import { useWebView } from "../contexts/WebViewContext"
 
-const INITIAL_URL = "https://danielma.online/"
-
 export function TeleportableWebView() {
-  const { webviewRef, setState, activeHostName, navigatingBackRef } =
+  const { webviewRef, setState, activeHostName, navigatingBackRef, state } =
     useWebView()
   const router = useRouter()
-  const prevUrlRef = useRef(INITIAL_URL)
+  const prevUrlRef = useRef(state.currentUrl)
+  const initialUrlRef = useRef(state.currentUrl)
 
   return (
     <Portal hostName={activeHostName}>
@@ -19,7 +18,7 @@ export function TeleportableWebView() {
         <WebView
           ref={webviewRef}
           style={styles.webview}
-          source={{ uri: INITIAL_URL }}
+          source={{ uri: initialUrlRef.current }}
           sharedCookiesEnabled
           startInLoadingState
           webviewDebuggingEnabled
@@ -34,8 +33,10 @@ export function TeleportableWebView() {
               return true
             }
 
-            if (request.url === "https://danielma.online/photos/") {
-              router.push("/browser/photos")
+            const u = new URL(request.url)
+
+            if (u.pathname === "/pages/sites.html") {
+              router.push("/browser/sites")
               return false
             } else {
               const id = Date.now().toString()

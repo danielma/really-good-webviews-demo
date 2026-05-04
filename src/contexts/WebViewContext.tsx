@@ -27,7 +27,7 @@ export function WebViewProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<WebViewState>({
     canGoBack: false,
     canGoForward: false,
-    currentUrl: "https://danielma.online/",
+    currentUrl: "https://plainvanillaweb.com/",
     title: "",
   })
   const [activeHostName, setActiveHostName] = useState(WEBVIEW_PARKING_HOST)
